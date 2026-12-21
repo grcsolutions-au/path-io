@@ -34,6 +34,11 @@ library
                     , OsPath.IO
     other-modules:    OsPath.ExtraImports
     default-language: GHC2021
+    -- Include/IO.hs, which Path/IO.hs and OsPath/IO.hs #include, enables these with LANGUAGE pragmas, which tools
+    -- that read a component's extensions or a module's own pragmas, such as cabal-sandstone, don't see through CPP.
+    default-extensions:
+        QuasiQuotes
+        TemplateHaskell
     build-depends:
         base >=4.15 && <5,
         containers,
